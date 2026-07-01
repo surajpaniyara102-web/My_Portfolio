@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraj Gupta | Full Stack Python Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="home" class="bg-[#050505] text-white overflow-x-hidden antialiased relative">
+    
+    <audio id="ambient-sound" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/11/22/audio_d0865a9da9.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="ai-assistant-container" class="fixed bottom-8 right-8 z-[100]">
+        <div id="ai-chat-window" class="hidden flex-col bg-[#0a0a0a]/95 backdrop-blur-xl border border-gray-800 rounded-2xl w-[300px] md:w-[350px] shadow-[0_0_50px_rgba(59,130,246,0.2)] mb-4 overflow-hidden origin-bottom-right transition-all duration-300 absolute bottom-16 right-0">
+            <div id="ai-drag-handle" class="bg-gradient-to-r from-blue-600 to-purple-600 p-4 flex justify-between items-center cursor-move select-none">
+                <h3 class="font-bold font-mono text-sm flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Assistant AI (Drag Me)
+                </h3>
+                <button id="close-ai-btn" class="text-white hover:text-gray-300 font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="ai-chat-log" class="p-4 h-[250px] overflow-y-auto flex flex-col gap-3 font-mono text-xs cursor-default">
+                <div class="bg-[#111] border border-gray-800 p-3 rounded-xl self-start text-gray-300 max-w-[85%]">
+                    Hello Suraj! System online. Type to ask me about projects, experience, or navigation commands.
+                </div>
+            </div>
+            <div class="p-3 border-t border-gray-800 bg-[#050505] flex gap-2 items-center cursor-default">
+                <input type="text" id="ai-text-input" placeholder="Type a command..." class="w-full bg-[#111] border border-gray-700 text-white font-mono text-xs px-3 py-2.5 rounded-lg focus:outline-none focus:border-blue-500 transition">
+                <button id="ai-send-btn" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-90 text-white px-4 py-2.5 rounded-lg flex justify-center items-center transition shadow-lg">➤</button>
+            </div>
+        </div>
+        <button id="ai-fab-btn" class="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(168,85,247,0.5)] hover:scale-110 transition-transform duration-300 ml-auto block">🤖</button>
+    </div>
+
+    <canvas id="matrix-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-0 transition-opacity duration-1000"></canvas>
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 z-[100] w-0 transition-all duration-150"></div>
+    <canvas id="tech-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <div id="colorful-blob"></div>
+
+    <div id="loader" class="fixed inset-0 bg-black z-50 flex items-center justify-center">
+        <h1 class="text-6xl md:text-8xl handwriting text-gray-200 tracking-wider loader-text opacity-0">hello</h1>
+    </div>
+
+    <nav class="fixed top-0 w-full p-6 md:p-10 flex justify-between items-center z-50 mix-blend-difference">
+        <div class="text-sm font-bold tracking-widest uppercase">Suraj Gupta</div>
+        <div class="flex items-center space-x-6 text-xs font-medium tracking-widest uppercase hidden md:flex">
+            <a href="#home" class="nav-link hover:text-gray-400 transition">Home</a>
+            <a href="#about" class="nav-link hover:text-gray-400 transition">About</a>
+            <a href="#experience" class="nav-link hover:text-gray-400 transition">Experience</a>
+            <a href="#projects" class="nav-link hover:text-gray-400 transition">Work</a>
+            <a href="#contact" class="nav-link hover:text-gray-400 transition">Contact</a>
+            <button id="sound-toggle" class="hover:text-blue-400 transition text-lg" title="Toggle Ambient Sound">🔈</button>
+            <a href="Suraj_Gupta.pdf" download="Suraj_Gupta_Resume" class="nav-link ml-4 px-5 py-2 border border-white rounded-full hover:bg-white hover:text-black transition-all duration-300">Get Resume</a>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center px-6 md:px-20 pt-32 pb-20 relative z-10">
+        <div class="max-w-7xl w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="flex-1 w-full relative pl-16 md:pl-24">
+                <div class="absolute left-0 top-12 md:top-24 flex flex-col gap-5 items-center z-20 reveal-text">
+                    <div class="w-px h-12 bg-gradient-to-t from-gray-500 to-transparent"></div>
+                    <a href="https://github.com/surajpaniyara102-web" target="_blank" title="GitHub" class="w-10 h-10 rounded-full border border-gray-800 bg-[#111] flex items-center justify-center text-gray-400 hover:text-white hover:border-white hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 group"><svg class="w-5 h-5 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                    <a href="https://linkedin.com/in/suraj-gupta-4ab131316" target="_blank" title="LinkedIn" class="w-10 h-10 rounded-full border border-gray-800 bg-[#111] flex items-center justify-center text-gray-400 hover:text-blue-500 hover:border-blue-500 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] transition-all duration-300 group"><svg class="w-5 h-5 group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-all" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    <a href="https://instagram.com/suraj_gupta_v2.0" target="_blank" title="Instagram" class="w-10 h-10 rounded-full border border-gray-800 bg-[#111] flex items-center justify-center text-gray-400 hover:text-pink-500 hover:border-pink-500 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(236,72,153,0.6)] transition-all duration-300 group"><svg class="w-5 h-5 group-hover:drop-shadow-[0_0_8px_rgba(236,72,153,0.8)] transition-all" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    <div class="w-px h-32 bg-gradient-to-b from-gray-500 to-transparent"></div>
+                </div>
+
+                <p class="text-gray-400 text-sm tracking-widest uppercase mb-4 reveal-text flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Building Scalable Web Apps & AI Tools
+                </p>
+                <h1 class="text-5xl md:text-[7rem] font-black uppercase leading-[0.85] tracking-tighter hero-title">
+                    FULL STACK <br> <span class="text-gray-600">PYTHON</span> <br> DEVELOPER
+                </h1>
+                <div class="mt-8 md:mt-12 flex flex-col border-t border-gray-800 pt-8 reveal-text">
+                    <p class="text-gray-400 max-w-xl text-sm md:text-base mb-6">
+                        B.Tech CS graduate specializing in Python, Django, React.js, and integrating AI-driven automation into production engineering. Turning complex problems into elegant logic.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#projects" class="text-xs uppercase tracking-widest border border-gray-700 px-6 py-3 rounded-full hover:bg-white hover:text-black transition">Explore Work ↓</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-[400px] flex-shrink-0 relative group mx-auto md:mx-0 mt-10 md:mt-0 reveal-text">
+                <div class="absolute -inset-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-3xl blur-lg opacity-30 group-hover:opacity-80 transition duration-700"></div>
+                <div class="relative rounded-2xl overflow-hidden border border-gray-800 bg-[#0a0a0a] aspect-[4/5] shadow-2xl" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.3">
+                    <img src="Suraj-Gupta-Picture.jpg" alt="Suraj Gupta" class="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition duration-700">
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end z-10 pointer-events-none">
+                        <div class="backdrop-blur-md bg-black/50 border border-gray-700 rounded-lg px-3 py-2">
+                            <p class="text-[10px] text-gray-400 font-mono uppercase tracking-widest">Status</p>
+                            <p class="text-xs text-green-400 font-mono font-bold flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> ONLINE
+                            </p>
+                        </div>
+                        <div class="text-[10px] text-gray-500 font-mono rotate-90 translate-x-4">v2.0.26</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container bg-[#0a0a0a] border-y border-gray-800 text-gray-400 py-4 overflow-hidden relative z-10 flex">
+        <div class="marquee-content whitespace-nowrap text-sm font-mono tracking-widest uppercase flex items-center gap-8">
+            <span>// PYTHON EXPERT</span><span class="text-blue-500">★</span><span>DJANGO & FASTAPI</span><span class="text-purple-500">★</span><span>AI / ML INTEGRATION</span><span class="text-pink-500">★</span><span>REACT.JS</span><span class="text-green-500">★</span>
+            <span>// PYTHON EXPERT</span><span class="text-blue-500">★</span><span>DJANGO & FASTAPI</span><span class="text-purple-500">★</span><span>AI / ML INTEGRATION</span><span class="text-pink-500">★</span><span>REACT.JS</span><span class="text-green-500">★</span>
+        </div>
+    </div>
+
+    <section class="py-20 px-6 md:px-20 relative z-10 bg-[#050505]/80 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto bg-[#0d0d0d] rounded-xl border border-gray-800 shadow-[0_0_50px_rgba(59,130,246,0.1)] overflow-hidden terminal-box">
+            <div class="bg-[#1a1a1a] px-4 py-3 flex items-center gap-2 border-b border-gray-800">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="ml-4 text-xs font-mono text-gray-500">suraj_gupta@system: ~/portfolio</span>
+            </div>
+            <div class="p-6 font-mono text-sm md:text-base text-gray-300 min-h-[200px]">
+                <p class="text-green-400">➜  <span class="text-blue-400">~/portfolio</span> <span class="text-white">./init_profile.sh</span></p>
+                <p id="terminal-text" class="mt-4 text-gray-300 leading-relaxed"></p>
+                <span class="cursor-blink inline-block w-2 h-4 bg-gray-400 ml-1 translate-y-1"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 md:px-20 bg-[#0a0a0a]/80 backdrop-blur-sm relative z-10 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="bg-[#111] rounded-2xl border border-gray-800 overflow-hidden shadow-2xl flex flex-col">
+                <div class="bg-gray-900 px-4 py-2 border-b border-gray-800 flex justify-between items-center">
+                    <span class="text-xs font-mono text-gray-400">main.py - Python API Playground</span>
+                    <button id="run-api-btn" class="text-xs bg-green-600 hover:bg-green-500 text-white font-bold py-1 px-3 rounded flex items-center gap-2 transition">
+                        ▶ Run Code
+                    </button>
+                </div>
+                <div class="p-4 font-mono text-sm text-blue-300 flex-1">
+                    <p><span class="text-pink-400">import</span> requests</p>
+                    <p class="mt-2"><span class="text-purple-400">def</span> <span class="text-blue-400">fetch_profile</span>():</p>
+                    <p class="ml-4">url = <span class="text-yellow-300">"https://api.surajgupta.dev/v1/profile"</span></p>
+                    <p class="ml-4">response = requests.get(url)</p>
+                    <p class="ml-4"><span class="text-pink-400">return</span> response.json()</p>
+                    <p class="mt-2">print(fetch_profile())</p>
+                </div>
+                <div class="bg-black p-4 border-t border-gray-800 min-h-[150px] font-mono text-xs text-green-400 overflow-y-auto">
+                    <p class="text-gray-500 mb-2">OUTPUT:</p>
+                    <div id="api-output" class="whitespace-pre"></div>
+                </div>
+            </div>
+
+            <div class="bg-[#111] p-8 rounded-2xl border border-gray-800 flex flex-col justify-center shadow-2xl hover:border-blue-500/50 transition-colors">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    Live GitHub Contributions
+                </h3>
+                <p class="text-sm text-gray-500 mb-6">Real-time sync with @surajpaniyara102-web</p>
+                <div class="w-full overflow-hidden rounded-lg bg-[#0d0d0d] border border-gray-800 p-2">
+                    <img src="https://ghchart.rshah.org/3b82f6/surajpaniyara102-web" alt="Suraj's Github chart" class="w-full filter hue-rotate-180 contrast-125 saturate-200 opacity-90 mix-blend-screen">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 md:px-20 bg-[#0a0a0a]/80 backdrop-blur-sm relative z-10 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-16 section-title">
+                "Applied intelligence.. <br> <span class="text-gray-600">because production engineering matters."</span>
+            </h2>
+            <div class="mt-20">
+                <h3 class="text-2xl md:text-4xl font-bold mb-4">Code that scales. APIs that reason. <br> <span class="text-gray-600">Software that ships.</span></h3>
+                <div class="flex items-center space-x-2 my-8 w-full md:w-1/2">
+                    <div class="h-1 bg-gradient-to-r from-blue-500 to-cyan-400 w-2/5 rounded glow-bar"></div>
+                    <div class="h-1 bg-gradient-to-r from-purple-500 to-pink-500 w-2/5 rounded glow-bar"></div>
+                    <div class="h-1 bg-gradient-to-r from-green-400 to-yellow-400 w-1/5 rounded glow-bar"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-gray-800 pt-12 stats-container">
+                    <div class="bg-[#111] p-8 rounded-2xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center mb-4"><span class="text-blue-500 text-xl font-bold">⚙</span></div>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Backend & Database</p>
+                        <p class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Python, FastAPI, Django, MySQL, PostgreSQL, PgAdmin</p>
+                    </div>
+                    <div class="bg-[#111] p-8 rounded-2xl border border-gray-800 hover:border-purple-500/50 transition-colors">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-full flex items-center justify-center mb-4"><span class="text-purple-500 text-xl font-bold">⌨</span></div>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Frontend & Tools</p>
+                        <p class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">HTML, CSS, JS, React.js, Git, GitHub</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 px-6 md:px-20 bg-[#050505]/80 backdrop-blur-sm relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm tracking-widest text-gray-500 uppercase mb-8 flex items-center gap-4">
+                Professional Path <span class="h-px flex-1 bg-gray-800"></span>
+            </h2>
+            <div class="bg-[#0a0a0a] p-8 md:p-12 rounded-3xl border border-gray-800 flex flex-col md:flex-row justify-between group exp-row hover:shadow-[0_0_30px_rgba(168,85,247,0.1)] transition-all">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-xs text-blue-500 font-mono tracking-widest uppercase block mb-2">Current Role</span>
+                    <h3 class="text-2xl md:text-3xl font-bold group-hover:text-purple-400 transition-colors duration-300">Full Stack Python Developer (Intern)</h3>
+                    <p class="text-lg text-gray-400 mt-2">Technomencer AI</p>
+                </div>
+                <div class="text-left md:text-right border-l-2 md:border-l-0 md:border-r-2 border-purple-500/50 pl-4 md:pl-0 md:pr-4">
+                    <p class="text-sm tracking-widest uppercase text-gray-300 font-bold">March 2026 - Present</p>
+                    <p class="text-sm mt-3 max-w-xs text-gray-500">Developed scalable web applications, RESTful APIs, and AI-powered automation modules to streamline workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 bg-[#0a0a0a]/80 backdrop-blur-sm relative z-10">
+        <div class="px-6 md:px-20 mb-10 flex justify-between items-end">
+            <h2 class="text-4xl md:text-6xl font-bold uppercase tracking-tighter">Selected Works</h2>
+            <div class="flex items-center gap-2 text-sm text-gray-500 uppercase tracking-widest"><span class="animate-bounce">👉</span> Swipe</div>
+        </div>
+        
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-8 px-6 md:px-20 pb-10 hide-scrollbar" style="scroll-behavior: smooth;">
+            <a href="face-auth-project.html" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2" class="w-[85vw] md:w-[45vw] flex-shrink-0 snap-center group block cursor-pointer">
+                <div class="h-[50vh] md:h-[60vh] bg-gray-900 overflow-hidden relative rounded-2xl border border-gray-800 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 right-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-xs border border-blue-500/50 bg-blue-500/10 backdrop-blur-sm text-blue-400 px-3 py-1 rounded-full uppercase tracking-widest font-mono mb-4 inline-block">Python / OpenCV</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">Smart Face Recognition</h3>
+                        <p class="text-gray-300 text-sm line-clamp-2">Real-time biometric security system capable of live face detection and classification.</p>
+                        <span class="mt-4 inline-block text-sm font-bold text-blue-400 uppercase tracking-widest">Execute Live Project →</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="college-project.html" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2" class="w-[85vw] md:w-[45vw] flex-shrink-0 snap-center group block cursor-pointer">
+                <div class="h-[50vh] md:h-[60vh] bg-gray-900 overflow-hidden relative rounded-2xl border border-gray-800 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee58d1?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 right-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-xs border border-pink-500/50 bg-pink-500/10 backdrop-blur-sm text-pink-400 px-3 py-1 rounded-full uppercase tracking-widest font-mono mb-4 inline-block">HTML / CSS / JS</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">Institute Management</h3>
+                        <p class="text-gray-300 text-sm line-clamp-2">Centralized platform digitizing college admissions, fee submissions, and announcements.</p>
+                        <span class="mt-4 inline-block text-sm font-bold text-pink-400 uppercase tracking-widest">Execute Live Project →</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="expense-tracker-project.html" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2" class="w-[85vw] md:w-[45vw] flex-shrink-0 snap-center group block cursor-pointer">
+                <div class="h-[50vh] md:h-[60vh] bg-gray-900 overflow-hidden relative rounded-2xl border border-gray-800 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 right-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-xs border border-green-500/50 bg-green-500/10 backdrop-blur-sm text-green-400 px-3 py-1 rounded-full uppercase tracking-widest font-mono mb-4 inline-block">FastAPI / PostgreSQL</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">Premium Expense Engine</h3>
+                        <p class="text-gray-300 text-sm line-clamp-2">Full-stack financial logging API with JWT auth and automated SMTP email dispatch.</p>
+                        <span class="mt-4 inline-block text-sm font-bold text-green-400 uppercase tracking-widest">Execute Live Project →</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 md:px-20 bg-[#050505]/80 backdrop-blur-sm relative z-10">
+        <h2 class="text-center text-sm tracking-widest text-gray-500 uppercase mb-12">Journal & Insights</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            <div class="h-40 bg-gray-800 rounded-lg overflow-hidden border border-gray-900"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500" alt="Gallery"></div>
+            <div class="h-40 bg-gray-800 rounded-lg overflow-hidden border border-gray-900"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500" alt="Gallery"></div>
+            <div class="h-40 bg-gray-800 md:col-span-2 rounded-lg overflow-hidden border border-gray-900"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500" alt="Gallery"></div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-32 px-6 md:px-20 border-t border-gray-800 flex flex-col items-center justify-center relative bg-[#020202]/90 backdrop-blur-sm z-10">
+        <div class="text-center mb-20 max-w-4xl">
+            <h2 class="text-5xl md:text-[5rem] font-black uppercase tracking-tighter mb-8 leading-tight">
+                Let's Build Something <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500">Intelligent Together</span>
+            </h2>
+        </div>
+        <div id="form-section" class="w-full max-w-3xl bg-[#0a0a0a]/90 p-8 md:p-12 rounded-3xl border border-gray-800 mt-10 shadow-2xl relative z-20">
+            <h3 class="text-2xl font-bold mb-8 text-center uppercase tracking-widest flex items-center justify-center gap-3">
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-ping"></span> Send a Message
+            </h3>
+            <form action="https://formsubmit.co/surajpaniyara102@gmail.com" method="POST" class="flex flex-col space-y-6">
+                <input type="hidden" name="_subject" value="New Contact from Portfolio!">
+                <input type="hidden" name="_captcha" value="false">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-mono">Name_</label>
+                        <input type="text" name="name" required class="w-full bg-[#111] border border-gray-800 rounded-lg focus:border-blue-500 outline-none px-4 py-3 text-white transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-mono">Email_</label>
+                        <input type="email" name="email" required class="w-full bg-[#111] border border-gray-800 rounded-lg focus:border-purple-500 outline-none px-4 py-3 text-white transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-mono">Message_</label>
+                    <textarea name="message" rows="4" required class="w-full bg-[#111] border border-gray-800 rounded-lg focus:border-pink-500 outline-none px-4 py-3 text-white transition resize-none"></textarea>
+                </div>
+                <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold uppercase tracking-widest text-sm py-4 rounded-xl hover:opacity-90 transition mt-4 w-full shadow-lg">
+                    Send
+                </button>
+            </form>
+        </div>
+        <div class="mt-32 text-center w-full border-t border-gray-900 pt-10">
+            <h1 class="text-4xl handwriting text-gray-700 opacity-50">hello</h1>
+            <p class="text-xs text-gray-600 uppercase tracking-widest mt-4 font-mono">© 2026 Suraj Gupta. All Systems Operational.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
