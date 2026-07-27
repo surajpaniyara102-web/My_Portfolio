@@ -104,22 +104,24 @@ gsap.utils.toArray([".section-title", ".terminal-box", ".exp-row"]).forEach(el =
 const runApiBtn = document.getElementById('run-api-btn');
 const apiOutput = document.getElementById('api-output');
 const fakeProfileData = {
-    "developer": "Suraj Gupta",
+    "developer": "Suraj",
     "role": "Full Stack Python Developer",
     "status": "Online",
-    "stack": ["Python", "Django", "FastAPI", "React.js"],
+    "stack": ["Python", "Django", "FastAPI", "React.js", "LangGraph"],
     "database": ["PostgreSQL", "MySQL"],
     "systems": "Secure & Scalable"
 };
 
-runApiBtn.addEventListener('click', () => {
-    runApiBtn.innerHTML = "Fetching...";
-    apiOutput.innerHTML = "Executing request...";
-    setTimeout(() => {
-        apiOutput.innerHTML = JSON.stringify(fakeProfileData, null, 2);
-        runApiBtn.innerHTML = "▶ Run Code";
-    }, 800);
-});
+if (runApiBtn) {
+    runApiBtn.addEventListener('click', () => {
+        runApiBtn.innerHTML = "Fetching...";
+        apiOutput.innerHTML = "Executing request...";
+        setTimeout(() => {
+            apiOutput.innerHTML = JSON.stringify(fakeProfileData, null, 2);
+            runApiBtn.innerHTML = "▶ Run Code";
+        }, 800);
+    });
+}
 
 // 6. Hacker Matrix & Easter Eggs (BGMI, Chess, Suraj)
 const matrixCanvas = document.getElementById('matrix-canvas'); const matrixCtx = matrixCanvas.getContext('2d');
@@ -226,8 +228,12 @@ function appendMessage(sender, text, isUser = false) {
 
 function processAICommand(command) {
     let lowerCmd = command.toLowerCase();
-    let response = "I'm sorry, I didn't catch that. Try asking about Suraj's 'experience', 'contact', 'face authentication', or 'expense tracker'.";
-    if (lowerCmd.includes('face') || lowerCmd.includes('security')) {
+    let response = "I'm sorry, I didn't catch that. Try asking about 'AIVOA', 'experience', 'contact', 'face authentication', or 'expense tracker'.";
+    
+    if (lowerCmd.includes('aivoa') || lowerCmd.includes('complaint') || lowerCmd.includes('pharma')) {
+        response = "The AIVOA AI Assistant is an AI-powered Customer Complaint Management System built with LangGraph, FastAPI, and Groq LLMs. Check it out in the Selected Works!";
+        setTimeout(() => lenis.scrollTo('#projects', { offset: -50 }), 1500);
+    } else if (lowerCmd.includes('face') || lowerCmd.includes('security')) {
         response = "The Smart Face Recognition system is a real-time biometric security application built by Suraj using Python and OpenCV.";
         setTimeout(() => lenis.scrollTo('#projects', { offset: -50 }), 1500);
     } else if (lowerCmd.includes('expense') || lowerCmd.includes('tracker')) {
@@ -240,12 +246,13 @@ function processAICommand(command) {
         response = "Suraj is currently working as a Full Stack Python Developer Intern at Technomencer AI.";
         setTimeout(() => lenis.scrollTo('#experience', { offset: -80 }), 1500);
     } else if (lowerCmd.includes('contact') || lowerCmd.includes('hire')) {
-        response = "Great! You can send Suraj a message directly from here.";
+        response = "Great! You can send a message directly from here.";
         setTimeout(() => lenis.scrollTo('#contact', { offset: 0 }), 1500);
     } else if (lowerCmd.includes('about') || lowerCmd.includes('suraj')) {
         response = "Suraj is a B.Tech Computer Science graduate specializing in Python, Django, and React.";
         setTimeout(() => lenis.scrollTo('#about', { offset: -50 }), 1500);
     }
+    
     appendMessage("AI", response);
 }
 
